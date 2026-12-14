@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IoT Device Security Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Login/Register -->
+    <div class="form-card" id="auth-section">
+      <h2 id="auth-title">🔐 Login</h2>
+      <input type="text" id="auth-username" placeholder="Enter Username" />
+      <input type="password" id="auth-password" placeholder="Enter Password" />
+      <button onclick="handleAuth()" id="auth-btn">Login</button>
+      <p id="switch-msg">
+        Don't have an account? <a href="#" onclick="toggleAuth()">Register</a>
+      </p>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="form-card hidden" id="dashboard">
+      <h2>IoT Device Security Simulator</h2>
+      <button onclick="logout()" class="logout-btn">Logout</button>
+
+      <!-- Navigation Buttons -->
+      <div class="nav-buttons">
+        <button onclick="showModule('module1')">Module 1</button>
+        <button onclick="showModule('module2')">Module 2</button>
+      </div>
+
+      <!-- Module 1 -->
+      <section id="module1">
+        <h3>Module 1: IoT Device Constraints</h3>
+        <textarea id="sensorData" placeholder="e.g., Temp = 28°C\nHumidity = 60%"></textarea>
+        <button onclick="simulateConstraints()">Simulate Constraints</button>
+        <div class="results">
+          <p><strong>Memory Usage:</strong> <span id="mod1_memory">-</span> KB</p>
+          <p><strong>Power Usage:</strong> <span id="mod1_power">-</span> mW</p>
+          <p><strong>Transmission Time:</strong> <span id="mod1_time">-</span> ms</p>
+        </div>
+      </section>
+
+      <!-- Module 2 -->
+      <section id="module2" class="hidden">
+        <h3>Module 2: Lightweight Encryption</h3>
+        <select id="algo">
+          <option value="chacha20">ChaCha20</option>
+          <option value="ascon">Ascon</option>
+        </select>
+        <textarea id="data" placeholder="Enter data to encrypt..."></textarea>
+        <button onclick="encryptData()">Encrypt & Analyze</button>
+        <div class="results">
+          <p><strong>Encrypted Output:</strong> <span id="output">-</span></p>
+          <p><strong>Execution Time:</strong> <span id="time">-</span> ms</p>
+          <p><strong>Memory Used:</strong> <span id="memory">-</span> KB</p>
+          <p><strong>Power Used:</strong> <span id="power">-</span> mW</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
